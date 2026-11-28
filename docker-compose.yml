@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nutriplan
+      POSTGRES_PASSWORD: nutriplan
+      POSTGRES_DB: nutriplan
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data_clean_20261127:/var/lib/postgresql/data
+      - ./server/sql/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./server/sql/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+volumes:
+  postgres_data_clean_20261127:
